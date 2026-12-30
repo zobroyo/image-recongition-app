@@ -1,56 +1,60 @@
- 
-<html>
-  <head>
-    <title>Image recognition</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-    <script src="//unpkg.com/ml5@0.4.3/dist/ml5.min.js" ></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/webcamjs/1.0.26/webcam.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Photograph a book, headphones, phone or bottle and a small model names it, in your browser.">
+  <title>Object Scanner</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111614'/%3E%3Cpath d='M3 6V3h3M10 3h3v3M13 10v3h-3M6 13H3v-3' fill='none' stroke='%23f2c200' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Object Scanner</h1>
+    <p>It knows four things. Fill the frame with one of them, capture, then identify.</p>
+  </header>
 
-   <link rel="stylesheet" href="style.css">
-  
-  </head>
+  <p id="model-status" class="status" role="status"><span id="model-text">Loading the model…</span> <button type="button" id="model-retry" hidden>Try again</button></p>
 
-  <body>
-  <div class="container">
-    
-    <center>
-<h3 class="btn btn-default heading">IMAGE RECOGNITION</h3>
-      <br><br>
+  <main>
+    <section class="camera" aria-label="Camera">
+      <div class="finder" id="finder">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="shot" width="720" height="720" aria-label="Captured photo" hidden></canvas>
+        <div class="message" id="camera-message">
+          <p id="camera-text" role="status">Starting the camera…</p>
+          <button type="button" id="camera-retry" hidden>Try the camera again</button>
+        </div>
+        <i class="corners" aria-hidden="true"></i>
+      </div>
+      <div class="actions">
+        <button type="button" id="capture" class="primary" disabled>Capture</button>
+        <button type="button" id="identify" class="primary" disabled>Identify</button>
+        <button type="button" id="flip" hidden>Flip camera</button>
+        <label class="file">Use a photo<input type="file" id="file" accept="image/*"></label>
+      </div>
+    </section>
 
-      <p style="font-size: 22px;">Model is trained to identify the following objects: </p>
-
-      <b class="name_of_objects">
-        Book
-        <hr>
-        Headphones
-        <hr>
-        Phone
-        <hr>
-        Bottle
-        <hr>
-      </b>
-
-      <label>Webcam View - </label>
-<div id="camera"></div>
-      <br><br>
-      <div id="result"></div>
-      <br><br>
-      <button onclick="take_snapshot();" class="btn btn-info">Capture Image</button>
-      <br><br>
-      <button onclick="check();" class="btn btn-success">Identify Image</button>
-      <br><br>
-
-      <p style="font-size: 22px;">Object :  <span id="result_object_name"></span></p>
-      <p style="font-size: 22px;">Accuracy :  <span id="result_object_accuracy"></span></p>
-    </center>
-
-  </div>
-<script src="main.js"></script>
-
-  </body>
+    <section class="result" aria-label="Result">
+      <div aria-live="polite">
+        <p class="line"><span>Object</span> <strong id="result_object_name">—</strong></p>
+        <p class="line"><span>Accuracy</span> <strong id="result_object_accuracy">—</strong></p>
+        <p id="note" class="note"></p>
+      </div>
+      <ul id="scores">
+        <li data-label="book"><span>Book</span><progress max="1" value="0"></progress><output>–</output></li>
+        <li data-label="headphones"><span>Headphones</span><progress max="1" value="0"></progress><output>–</output></li>
+        <li data-label="phone"><span>Phone</span><progress max="1" value="0"></progress><output>–</output></li>
+        <li data-label="bottle"><span>Bottle</span><progress max="1" value="0"></progress><output>–</output></li>
+      </ul>
+      <p class="note">The model always picks one of these four, even when it sees something else. Pictures stay on your device.</p>
+    </section>
+  </main>
+  <noscript><p>Object Scanner needs JavaScript.</p></noscript>
+</body>
 </html>
-
- 
